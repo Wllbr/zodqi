@@ -242,14 +242,14 @@
     ],
     "components": [
         {
-            "key": "zodqi-v3-hero-001",
+            "key": "0b6a1a2d-3e4f-4a6b-9c1d-2e3f4a5b6c71",
             "title": {
                 "en": "Zodqi V3 Hero - COMMAX & Electronics",
                 "ar": "واجهة زودقي V3 - كومماكس والإلكترونيات"
             },
             "icon": "sicon-flash",
             "path": "home.zodqi-hero",
-            "image": "images/commax-logo.png",
+            "image": "https://cdn.salla.network/images/themes/raed/preview-images/images-slider-enhancement.png?v=1.1",
             "fields": [
                 {
                     "type": "static",
@@ -370,14 +370,14 @@
             ]
         },
         {
-            "key": "zodqi-v3-trust-001",
+            "key": "1c7b2a3d-4e5f-4b7c-8d2e-3f4a5b6c7d82",
             "title": {
                 "en": "Zodqi Trust Bar",
                 "ar": "شريط مزايا زودقي"
             },
             "icon": "sicon-shield",
             "path": "home.zodqi-trust",
-            "image": "images/zodqi-logo.png",
+            "image": "https://cdn.salla.network/images/themes/raed/preview-images/store-features.png?v=1.1",
             "fields": [
                 {
                     "type": "static",
@@ -445,14 +445,14 @@
             ]
         },
         {
-            "key": "zodqi-v3-commax-001",
+            "key": "2d8c3b4e-5f6a-4c8d-9e3f-4a5b6c7d8e93",
             "title": {
                 "en": "COMMAX Intercom Spotlight",
                 "ar": "قسم كومماكس للإنتركوم"
             },
             "icon": "sicon-camera",
             "path": "home.zodqi-commax",
-            "image": "images/commax-logo.png",
+            "image": "https://cdn.salla.network/images/themes/raed/preview-images/fixed-banner.png?v=1.1",
             "fields": [
                 {
                     "type": "static",
@@ -552,14 +552,14 @@
             ]
         },
         {
-            "key": "zodqi-v3-categories-001",
+            "key": "3e9d4c5f-6a7b-4d9e-8f4a-5b6c7d8e9fa4",
             "title": {
                 "en": "Zodqi Electronics Category Matrix",
                 "ar": "شبكة أقسام إلكترونيات زودقي"
             },
             "icon": "sicon-grid",
             "path": "home.zodqi-categories",
-            "image": "images/zodqi-logo.png",
+            "image": "https://cdn.salla.network/images/themes/raed/preview-images/main-links.png?v=1.1",
             "fields": [
                 {
                     "type": "static",
@@ -673,14 +673,14 @@
             ]
         },
         {
-            "key": "zodqi-v3-solutions-001",
+            "key": "4fad5d6a-7b8c-4eaf-9a5b-6c7d8e9fab15",
             "title": {
                 "en": "Zodqi Solution Cards",
                 "ar": "بطاقات حلول زودقي"
             },
             "icon": "sicon-layers",
             "path": "home.zodqi-solutions",
-            "image": "images/zodqi-logo.png",
+            "image": "https://cdn.salla.network/images/themes/raed/preview-images/square-photos.png?v=1.1",
             "fields": [
                 {
                     "type": "static",
