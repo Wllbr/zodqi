@@ -8,13 +8,78 @@
 {% extends "layouts.master" %}
 {% block content %}
     {#
-      Zodqi Pulse branded electronics sections.
-      These are intentionally rendered before the editable Salla homepage
-      components so the theme does not appear like the default Raed/demo
-      fashion layout on first preview.
+      Zodqi Pulse branded electronics intro.
+      This version uses safe static Twig/HTML instead of direct custom
+      component calls, because some Salla previews can render a blank page
+      when a custom component is called before it has saved editor data.
     #}
-    {% component 'home.zodqi-hero' %}
-    {% component 'home.zodqi-categories' %}
+    <section class="zodqi-hero s-block s-block--full-bg">
+      <div class="zodqi-hero__shell container">
+        <div class="zodqi-hero__content">
+          <span class="zodqi-hero__eyebrow">Intercom • Power • Lighting • Audio</span>
+          <h2>Professional electronics for every project</h2>
+          <p>Shop intercom systems, cables, batteries, emergency lights, speakers, fans, sensors, and power solutions from one specialized electronics store.</p>
+          <div class="zodqi-hero__actions">
+            <a href="/" class="zodqi-btn zodqi-btn--primary">Shop Intercom Systems</a>
+            <a href="/" class="zodqi-btn zodqi-btn--ghost">Explore All Electronics</a>
+          </div>
+          <div class="zodqi-hero__stats" aria-label="Store product groups">
+            <span><strong>20+</strong> product lines</span>
+            <span><strong>Main</strong> intercom category</span>
+            <span><strong>Fast</strong> essentials access</span>
+          </div>
+        </div>
+        <div class="zodqi-hero__visual" aria-hidden="true">
+          <div class="zodqi-hero__orb"></div>
+          <div class="zodqi-hero__device-card zodqi-hero__device-card--main">
+            <span class="zodqi-chip">Main Item</span>
+            <h3>Intercom Systems</h3>
+            <p>Residential and commercial communication solutions.</p>
+          </div>
+          <div class="zodqi-hero__device-card zodqi-hero__device-card--power">
+            <span>Power</span>
+            <strong>Supplies • Batteries • Inverters</strong>
+          </div>
+          <div class="zodqi-hero__device-card zodqi-hero__device-card--audio">
+            <span>Audio</span>
+            <strong>Speakers • Mixers • Amplifiers</strong>
+          </div>
+          <img src="{{ 'images/zodqi-logo.png'|asset }}" alt="Zodqi" loading="lazy" class="zodqi-hero__logo-mark">
+        </div>
+      </div>
+    </section>
+
+    {% set zodqi_items = [
+      {'code':'01','title':'Intercom Systems','description':'Main shop category for villas, offices, apartments, and service counters.','url':'/'},
+      {'code':'02','title':'Telephones & Doorbells','description':'Phones, bells, chimes, and communication accessories.','url':'/'},
+      {'code':'03','title':'Batteries & Chargers','description':'Batteries, battery chargers, flashlights, and rechargeable lights.','url':'/'},
+      {'code':'04','title':'Fans & Exhaust Fans','description':'Fans, exhaust fans, air curtains, and airflow essentials.','url':'/'},
+      {'code':'05','title':'Power Supplies','description':'Power supplies, extensions, inverters, and electrical accessories.','url':'/'},
+      {'code':'06','title':'Emergency Lighting','description':'Emergency lights, signs, and safety illumination.','url':'/'},
+      {'code':'07','title':'Audio Systems','description':'Speakers, mixers, amplifiers, wall and ceiling speakers.','url':'/'},
+      {'code':'08','title':'Cables & Networking','description':'HDMI cables, Ethernet cables, connectors, and installation essentials.','url':'/'},
+      {'code':'09','title':'Lighting & Sensors','description':'Light bulbs, street lights, sensors, and control accessories.','url':'/'},
+      {'code':'10','title':'Appliances & Tools','description':'Household appliances, insect traps, laser show equipment, and more.','url':'/'}
+    ] %}
+    <section class="zodqi-categories s-block container">
+      <div class="zodqi-section-head">
+        <span>Product Matrix</span>
+        <h2>Shop by electronics category</h2>
+        <p>Find the right solution for communication, power, lighting, sound, cooling, cables, safety, and maintenance.</p>
+      </div>
+      <div class="zodqi-category-grid">
+        {% for item in zodqi_items %}
+          <a href="{{ item.url }}" class="zodqi-category-card{% if loop.first %} is-featured{% endif %}">
+            <span class="zodqi-category-card__code">{{ item.code }}</span>
+            <div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.description }}</p>
+            </div>
+            <i class="sicon-arrow-left"></i>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
 
     {# Keep Salla's visual homepage builder blocks below the branded intro. #}
     {% component home %}
