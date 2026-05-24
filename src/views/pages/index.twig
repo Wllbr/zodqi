@@ -7,6 +7,16 @@
 #}
 {% extends "layouts.master" %}
 {% block content %}
+    {#
+      Zodqi Pulse branded electronics sections.
+      These are intentionally rendered before the editable Salla homepage
+      components so the theme does not appear like the default Raed/demo
+      fashion layout on first preview.
+    #}
+    {% component 'home.zodqi-hero' %}
+    {% component 'home.zodqi-categories' %}
+
+    {# Keep Salla's visual homepage builder blocks below the branded intro. #}
     {% component home %}
 {% endblock %}
 {% block scripts %}

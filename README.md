@@ -51,3 +51,17 @@ To use the custom homepage sections, import or connect this repository in the Sa
 | `home.zodqi-categories` | Electronics category matrix. |
 
 This package creates the storefront theme and visual components. It does **not** create actual products, inventory, or Salla admin categories. Add those inside the Salla merchant dashboard and link the component URLs to the real category pages.
+
+## Preview Troubleshooting
+
+If the Salla theme editor shows fashion/demo products or a default-looking homepage, that usually means the store/demo data is still using Salla sample products and homepage builder blocks. In this corrected version, the branded **Zodqi Pulse** electronics hero and category matrix are rendered directly at the top of the homepage by default, before the editable Salla homepage blocks.
+
+To update your local copy after pulling this fix, run:
+
+```bash
+pnpm install
+pnpm production
+salla theme preview
+```
+
+Your store logo, products, categories, navigation links, and prices still come from the connected Salla store/admin panel. Replace the demo fashion products inside the Salla store catalog with your real electronics products for the full Zodqi electronics experience.
