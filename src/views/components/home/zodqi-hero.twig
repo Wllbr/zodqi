@@ -1,0 +1,43 @@
+{#
+| Zodqi Pulse custom hero component
+| Fields: component.eyebrow, component.headline, component.subtitle, component.primary_label, component.primary_url, component.secondary_label, component.secondary_url, component.hero_image
+#}
+<section class="zodqi-hero s-block s-block--full-bg">
+  <div class="zodqi-hero__shell container">
+    <div class="zodqi-hero__content">
+      <span class="zodqi-hero__eyebrow">{{ component.eyebrow|default('Intercom • Power • Lighting • Audio') }}</span>
+      <h2>{{ component.headline|default('Professional electronics for every project') }}</h2>
+      <p>{{ component.subtitle|default('Shop intercom systems, cables, batteries, emergency lights, speakers, fans, sensors, and power solutions from one specialized store.') }}</p>
+      <div class="zodqi-hero__actions">
+        <a href="{{ component.primary_url|default('/') }}" class="zodqi-btn zodqi-btn--primary">{{ component.primary_label|default('Shop Intercom Systems') }}</a>
+        <a href="{{ component.secondary_url|default('/') }}" class="zodqi-btn zodqi-btn--ghost">{{ component.secondary_label|default('Explore All Electronics') }}</a>
+      </div>
+      <div class="zodqi-hero__stats" aria-label="Store product groups">
+        <span><strong>20+</strong> product lines</span>
+        <span><strong>Main</strong> intercom category</span>
+        <span><strong>Fast</strong> essentials access</span>
+      </div>
+    </div>
+    <div class="zodqi-hero__visual" aria-hidden="true">
+      <div class="zodqi-hero__orb"></div>
+      <div class="zodqi-hero__device-card zodqi-hero__device-card--main">
+        <span class="zodqi-chip">Main Item</span>
+        <h3>Intercom Systems</h3>
+        <p>Residential and commercial communication solutions.</p>
+      </div>
+      <div class="zodqi-hero__device-card zodqi-hero__device-card--power">
+        <span>Power</span>
+        <strong>Supplies • Batteries • Inverters</strong>
+      </div>
+      <div class="zodqi-hero__device-card zodqi-hero__device-card--audio">
+        <span>Audio</span>
+        <strong>Speakers • Mixers • Amplifiers</strong>
+      </div>
+      {% if component.hero_image %}
+        <img src="{{ component.hero_image|cdn }}" alt="Zodqi" loading="lazy" class="zodqi-hero__logo-mark">
+      {% else %}
+        <img src="{{ 'images/zodqi-logo.png'|asset }}" alt="Zodqi" loading="lazy" class="zodqi-hero__logo-mark">
+      {% endif %}
+    </div>
+  </div>
+</section>

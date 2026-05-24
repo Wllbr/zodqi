@@ -1,0 +1,33 @@
+{# Zodqi Pulse electronics category matrix #}
+{% set fallback_items = [
+  {'code':'01','title':'Intercom Systems','description':'Main shop category for villas, offices, apartments, and service counters.','url':'/'},
+  {'code':'02','title':'Telephones & Doorbells','description':'Phones, bells, chimes, and communication accessories.','url':'/'},
+  {'code':'03','title':'Batteries & Chargers','description':'Batteries, battery chargers, flashlights, and rechargeable lights.','url':'/'},
+  {'code':'04','title':'Fans & Exhaust Fans','description':'Fans, exhaust fans, air curtains, and airflow essentials.','url':'/'},
+  {'code':'05','title':'Power Supplies','description':'Power supplies, extensions, inverters, and electrical accessories.','url':'/'},
+  {'code':'06','title':'Emergency Lighting','description':'Emergency lights, signs, and safety illumination.','url':'/'},
+  {'code':'07','title':'Audio Systems','description':'Speakers, mixers, amplifiers, wall and ceiling speakers.','url':'/'},
+  {'code':'08','title':'Cables & Networking','description':'HDMI cables, Ethernet cables, connectors, and installation essentials.','url':'/'},
+  {'code':'09','title':'Lighting & Sensors','description':'Light bulbs, street lights, sensors, and control accessories.','url':'/'},
+  {'code':'10','title':'Appliances & Tools','description':'Household appliances, insect traps, laser show equipment, and more.','url':'/'}
+] %}
+{% set items = component.items is defined and component.items|length ? component.items : fallback_items %}
+<section class="zodqi-categories s-block container">
+  <div class="zodqi-section-head">
+    <span>Product Matrix</span>
+    <h2>{{ component.title|default('Shop by electronics category') }}</h2>
+    <p>{{ component.subtitle|default('Find the right solution for communication, power, lighting, sound, cooling, cables, safety, and maintenance.') }}</p>
+  </div>
+  <div class="zodqi-category-grid">
+    {% for item in items %}
+      <a href="{{ item.url|default('/') }}" class="zodqi-category-card {{ loop.first ? 'is-featured' : '' }}">
+        <span class="zodqi-category-card__code">{{ item.code|default('%02d'|format(loop.index)) }}</span>
+        <div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+        <i class="sicon-arrow-left"></i>
+      </a>
+    {% endfor %}
+  </div>
+</section>
