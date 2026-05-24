@@ -1,0 +1,36 @@
+{% set zodqi_is_ar = theme.is_rtl %}
+{% set fallback_features = [
+  {'text': zodqi_is_ar ? 'أنظمة فلل ومنازل' : 'Villa and residential systems'},
+  {'text': zodqi_is_ar ? 'حلول مكاتب ومحلات' : 'Office and shop communication'},
+  {'text': zodqi_is_ar ? 'أجراس وإكسسوارات أبواب' : 'Door access and bell accessories'},
+  {'text': zodqi_is_ar ? 'كابلات وطاقة احتياطية' : 'Power, cable, and backup support'}
+] %}
+{% set features = component.features is defined and component.features|length ? component.features : fallback_features %}
+{% set commax_logo = component.logo is defined and component.logo ? component.logo : '' %}
+<section class="zodqi-intercom s-block container" aria-label="COMMAX intercom systems section">
+  <div class="zodqi-intercom__panel">
+    <div class="zodqi-intercom__visual" aria-hidden="true">
+      <div class="zodqi-intercom__halo"></div>
+      <div class="zodqi-intercom__unit">
+        {% if commax_logo %}
+          <img src="{{ commax_logo }}" alt="COMMAX" loading="lazy" class="zodqi-commax-logo">
+        {% else %}
+          <img src="{{ 'images/commax-logo.png'|asset }}" alt="COMMAX" loading="lazy" class="zodqi-commax-logo">
+        {% endif %}
+        <div class="zodqi-intercom__lens"></div>
+        <div class="zodqi-intercom__bars"><span></span><span></span><span></span><span></span></div>
+        <strong>{{ component.device_label|default('COMMAX') }}</strong>
+        <small>{{ zodqi_is_ar ? 'العلامة الأساسية للإنتركوم' : 'Primary Intercom Brand' }}</small>
+      </div>
+    </div>
+    <div class="zodqi-intercom__content">
+      <span class="zodqi-kicker">{{ component.eyebrow|default(zodqi_is_ar ? 'قسم كومماكس' : 'COMMAX Spotlight') }}</span>
+      <h2>{{ component.title|default(zodqi_is_ar ? 'اجعل حلول COMMAX محور تجربة الإنتركوم في المتجر.' : 'Make COMMAX intercom solutions the hero of the store.') }}</h2>
+      <p>{{ component.description|default(zodqi_is_ar ? 'يعرض هذا القسم منتجات الإنتركوم كقسم رئيسي، ويربطها بالملحقات التي يحتاجها العميل عادةً مثل الكابلات، أجراس الأبواب، الهواتف، مزودات الطاقة، البطاريات، وإضاءة الطوارئ.' : 'This section highlights intercom products as the central department while connecting customers to the accessories they normally need with them: cables, doorbells, telephones, power supplies, batteries, and emergency lighting.') }}</p>
+      <div class="zodqi-intercom__features">
+        {% for item in features %}<span>{{ item.text }}</span>{% endfor %}
+      </div>
+      <a href="{{ component.button_url|default('/') }}" class="zodqi-link-cta">{{ component.button_label|default(zodqi_is_ar ? 'تصفح حلول الإنتركوم' : 'Browse intercom solutions') }} <i class="sicon-arrow-left"></i></a>
+    </div>
+  </div>
+</section>

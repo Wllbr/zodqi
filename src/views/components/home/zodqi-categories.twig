@@ -1,32 +1,29 @@
-{# Zodqi Pulse electronics category matrix #}
+{% set zodqi_is_ar = theme.is_rtl %}
 {% set fallback_items = [
-  {'code':'01','title':'Intercom Systems','description':'Main shop category for villas, offices, apartments, and service counters.','url':'/'},
-  {'code':'02','title':'Telephones & Doorbells','description':'Phones, bells, chimes, and communication accessories.','url':'/'},
-  {'code':'03','title':'Batteries & Chargers','description':'Batteries, battery chargers, flashlights, and rechargeable lights.','url':'/'},
-  {'code':'04','title':'Fans & Exhaust Fans','description':'Fans, exhaust fans, air curtains, and airflow essentials.','url':'/'},
-  {'code':'05','title':'Power Supplies','description':'Power supplies, extensions, inverters, and electrical accessories.','url':'/'},
-  {'code':'06','title':'Emergency Lighting','description':'Emergency lights, signs, and safety illumination.','url':'/'},
-  {'code':'07','title':'Audio Systems','description':'Speakers, mixers, amplifiers, wall and ceiling speakers.','url':'/'},
-  {'code':'08','title':'Cables & Networking','description':'HDMI cables, Ethernet cables, connectors, and installation essentials.','url':'/'},
-  {'code':'09','title':'Lighting & Sensors','description':'Light bulbs, street lights, sensors, and control accessories.','url':'/'},
-  {'code':'10','title':'Appliances & Tools','description':'Household appliances, insect traps, laser show equipment, and more.','url':'/'}
+  {'code':'01','icon':'intercom','title': zodqi_is_ar ? 'أنظمة الإنتركوم' : 'Intercom Systems','description': zodqi_is_ar ? 'القسم الرئيسي للفلل، المكاتب، الشقق، ومداخل المباني.' : 'Main category for villas, offices, apartments, and building communication.','url':'/'},
+  {'code':'02','icon':'phone','title': zodqi_is_ar ? 'هواتف وأجراس أبواب' : 'Telephones & Doorbells','description': zodqi_is_ar ? 'هواتف، أجراس، رنّانات، وإكسسوارات تواصل للأبواب.' : 'Telephones, bells, chimes, and door communication accessories.','url':'/'},
+  {'code':'03','icon':'battery','title': zodqi_is_ar ? 'بطاريات وشواحن' : 'Batteries & Chargers','description': zodqi_is_ar ? 'بطاريات، شواحن، كشافات، وإضاءة قابلة للشحن.' : 'Batteries, chargers, flashlights, and rechargeable lighting.','url':'/'},
+  {'code':'04','icon':'fan','title': zodqi_is_ar ? 'مراوح وشفاطات' : 'Fans & Exhaust Fans','description': zodqi_is_ar ? 'مراوح، شفاطات، ستائر هوائية، واحتياجات التهوية.' : 'Fans, exhaust fans, air curtains, and airflow essentials.','url':'/'},
+  {'code':'05','icon':'power','title': zodqi_is_ar ? 'مزودات وتمديدات طاقة' : 'Power Supplies','description': zodqi_is_ar ? 'مزودات طاقة، تمديدات، محولات، وإكسسوارات كهربائية.' : 'Power supplies, extensions, inverters, and electrical accessories.','url':'/'},
+  {'code':'06','icon':'emergency','title': zodqi_is_ar ? 'إضاءة الطوارئ' : 'Emergency Lighting','description': zodqi_is_ar ? 'مصابيح طوارئ، لوحات خروج، وحلول إضاءة للسلامة.' : 'Emergency lights, signs, and safety illumination.','url':'/'},
+  {'code':'07','icon':'audio','title': zodqi_is_ar ? 'الصوتيات والسماعات' : 'Audio Systems','description': zodqi_is_ar ? 'سماعات، مكسرات، مضخمات، وسماعات جدارية وسقفية.' : 'Speakers, mixers, amplifiers, wall and ceiling speakers.','url':'/'},
+  {'code':'08','icon':'network','title': zodqi_is_ar ? 'الكابلات والشبكات' : 'Cables & Networking','description': zodqi_is_ar ? 'كابلات HDMI وإيثرنت، موصلات، ومستلزمات تركيب.' : 'HDMI cables, Ethernet cables, connectors, and installation essentials.','url':'/'},
+  {'code':'09','icon':'sensor','title': zodqi_is_ar ? 'إضاءة وحساسات' : 'Lighting & Sensors','description': zodqi_is_ar ? 'لمبات، إنارة شوارع، حساسات، وتحكم بالإضاءة.' : 'Light bulbs, street lights, sensors, and control accessories.','url':'/'},
+  {'code':'10','icon':'tools','title': zodqi_is_ar ? 'أجهزة وأدوات' : 'Appliances & Tools','description': zodqi_is_ar ? 'أجهزة منزلية، مصائد حشرات، ليزر، وأدوات إلكترونية.' : 'Household appliances, insect traps, laser equipment, and tools.','url':'/'}
 ] %}
 {% set items = component.items is defined and component.items|length ? component.items : fallback_items %}
-<section class="zodqi-categories s-block container">
-  <div class="zodqi-section-head">
-    <span>Product Matrix</span>
-    <h2>{{ component.title|default('Shop by electronics category') }}</h2>
-    <p>{{ component.subtitle|default('Find the right solution for communication, power, lighting, sound, cooling, cables, safety, and maintenance.') }}</p>
+<section class="zodqi-categories s-block container" aria-label="Shop electronics categories">
+  <div class="zodqi-section-head zodqi-section-head--center">
+    <span>{{ component.eyebrow|default(zodqi_is_ar ? 'شبكة المنتجات' : 'Product Matrix') }}</span>
+    <h2>{{ component.title|default(zodqi_is_ar ? 'كل قسم مرتب حسب احتياج المتسوق الإلكتروني.' : 'Every department shaped around real electronics shopping needs.') }}</h2>
+    <p>{{ component.subtitle|default(zodqi_is_ar ? 'انقل العميل بسرعة من الإنتركوم إلى الطاقة، الإضاءة، الصوتيات، الكابلات، التهوية، السلامة، والأجهزة دون إحساس قالب تجريبي غير مناسب.' : 'Customers can quickly move from intercom to power, lighting, sound, cabling, ventilation, safety, and household electronics without a generic demo-theme feeling.') }}</p>
   </div>
   <div class="zodqi-category-grid">
     {% for item in items %}
-      <a href="{{ item.url|default('/') }}" class="zodqi-category-card {{ loop.first ? 'is-featured' : '' }}">
-        <span class="zodqi-category-card__code">{{ item.code|default('%02d'|format(loop.index)) }}</span>
-        <div>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.description }}</p>
-        </div>
-        <i class="sicon-arrow-left"></i>
+      <a href="{{ item.url|default('/') }}" class="zodqi-category-card{% if loop.first %} is-featured{% endif %}">
+        <span class="zodqi-category-card__meta"><span class="zodqi-category-card__code">{{ item.code|default('%02d'|format(loop.index)) }}</span><span class="zodqi-category-card__icon zodqi-category-card__icon--{{ item.icon|default('intercom') }}" aria-hidden="true"><i></i></span></span>
+        <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+        <span class="zodqi-category-card__arrow"><i class="sicon-arrow-left"></i></span>
       </a>
     {% endfor %}
   </div>

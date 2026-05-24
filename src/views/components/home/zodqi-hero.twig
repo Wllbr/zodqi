@@ -1,42 +1,38 @@
-{#
-| Zodqi Pulse custom hero component
-| Fields: component.eyebrow, component.headline, component.subtitle, component.primary_label, component.primary_url, component.secondary_label, component.secondary_url, component.hero_image
-#}
+{# Zodqi Pulse V3 editable bilingual hero #}
+{% set zodqi_is_ar = theme.is_rtl %}
 <section class="zodqi-hero s-block s-block--full-bg">
   <div class="zodqi-hero__shell container">
     <div class="zodqi-hero__content">
-      <span class="zodqi-hero__eyebrow">{{ component.eyebrow|default('Intercom • Power • Lighting • Audio') }}</span>
-      <h2>{{ component.headline|default('Professional electronics for every project') }}</h2>
-      <p>{{ component.subtitle|default('Shop intercom systems, cables, batteries, emergency lights, speakers, fans, sensors, and power solutions from one specialized store.') }}</p>
+      <span class="zodqi-hero__eyebrow">{{ component.eyebrow|default(zodqi_is_ar ? 'COMMAX • إنتركوم • كهربائيات' : 'COMMAX • Intercom • Electronics') }}</span>
+      <h2>{{ component.headline|default(zodqi_is_ar ? 'حلول إنتركوم وإلكترونيات احترافية للمنازل والمشاريع' : 'Intercom-first electronics for homes, offices, shops, and projects') }}</h2>
+      <p>{{ component.subtitle|default(zodqi_is_ar ? 'تسوق أنظمة الإنتركوم، أجراس الأبواب، الهواتف، الكابلات، مزودات الطاقة، البطاريات، الإضاءة، الصوتيات، المراوح، والحساسات من متجر متخصص واحد.' : 'Build a complete low-current and electrical essentials order from one specialized store: intercom systems, doorbells, telephones, batteries, chargers, lighting, power, audio, cables, fans, sensors, and maintenance tools.') }}</p>
       <div class="zodqi-hero__actions">
-        <a href="{{ component.primary_url|default('/') }}" class="zodqi-btn zodqi-btn--primary">{{ component.primary_label|default('Shop Intercom Systems') }}</a>
-        <a href="{{ component.secondary_url|default('/') }}" class="zodqi-btn zodqi-btn--ghost">{{ component.secondary_label|default('Explore All Electronics') }}</a>
+        <a href="{{ component.primary_url|default('/') }}" class="zodqi-btn zodqi-btn--primary">{{ component.primary_label|default(zodqi_is_ar ? 'تسوق أنظمة الإنتركوم' : 'Shop Intercom Systems') }}</a>
+        <a href="{{ component.secondary_url|default('/') }}" class="zodqi-btn zodqi-btn--ghost">{{ component.secondary_label|default(zodqi_is_ar ? 'استعرض كل الإلكترونيات' : 'Explore All Electronics') }}</a>
       </div>
-      <div class="zodqi-hero__stats" aria-label="Store product groups">
-        <span><strong>20+</strong> product lines</span>
-        <span><strong>Main</strong> intercom category</span>
-        <span><strong>Fast</strong> essentials access</span>
+      <div class="zodqi-hero__stats" aria-label="Store product strengths">
+        <span><strong>{{ component.stat_1_number|default(zodqi_is_ar ? 'رئيسي' : 'Main') }}</strong>{{ component.stat_1_label|default(zodqi_is_ar ? 'قسم الإنتركوم' : 'intercom category') }}</span>
+        <span><strong>{{ component.stat_2_number|default('10+') }}</strong>{{ component.stat_2_label|default(zodqi_is_ar ? 'أقسام إلكترونيات' : 'electronics departments') }}</span>
+        <span><strong>{{ component.stat_3_number|default(zodqi_is_ar ? 'مشاريع' : 'Project') }}</strong>{{ component.stat_3_label|default(zodqi_is_ar ? 'توريد وتجهيز' : 'supply ready') }}</span>
       </div>
     </div>
+
     <div class="zodqi-hero__visual" aria-hidden="true">
-      <div class="zodqi-hero__orb"></div>
-      <div class="zodqi-hero__device-card zodqi-hero__device-card--main">
-        <span class="zodqi-chip">Main Item</span>
-        <h3>Intercom Systems</h3>
-        <p>Residential and commercial communication solutions.</p>
+      <div class="zodqi-hero__grid-glow"></div>
+      <div class="zodqi-device zodqi-device--intercom">
+        <div class="zodqi-device__topline"><span></span><span></span><span></span></div>
+        <div class="zodqi-device__camera"></div>
+        <div class="zodqi-device__speaker"><i></i><i></i><i></i><i></i></div>
+        <div class="zodqi-device__screen"><strong>COMMAX</strong><small>{{ zodqi_is_ar ? 'فيلا • مكتب • مشروع' : 'Villa • Office • Project' }}</small></div>
+        <div class="zodqi-device__keypad"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="zodqi-hero__device-card zodqi-hero__device-card--power">
-        <span>Power</span>
-        <strong>Supplies • Batteries • Inverters</strong>
-      </div>
-      <div class="zodqi-hero__device-card zodqi-hero__device-card--audio">
-        <span>Audio</span>
-        <strong>Speakers • Mixers • Amplifiers</strong>
-      </div>
+      <div class="zodqi-signal-card zodqi-signal-card--power"><span class="zodqi-mini-icon zodqi-mini-icon--bolt"></span><div><strong>{{ zodqi_is_ar ? 'طاقة احتياطية' : 'Power Backup' }}</strong><small>{{ zodqi_is_ar ? 'بطاريات • شواحن • محولات' : 'Batteries • Inverters • Chargers' }}</small></div></div>
+      <div class="zodqi-signal-card zodqi-signal-card--audio"><span class="zodqi-mini-icon zodqi-mini-icon--sound"></span><div><strong>{{ zodqi_is_ar ? 'صوتيات وأنظمة نداء' : 'Audio & PA' }}</strong><small>{{ zodqi_is_ar ? 'سماعات • مكسرات • مضخمات' : 'Speakers • Mixers • Amplifiers' }}</small></div></div>
+      <div class="zodqi-signal-card zodqi-signal-card--light"><span class="zodqi-mini-icon zodqi-mini-icon--lamp"></span><div><strong>{{ zodqi_is_ar ? 'إضاءة وسلامة' : 'Lighting & Safety' }}</strong><small>{{ zodqi_is_ar ? 'طوارئ • شوارع • حساسات' : 'Emergency • Street • Sensors' }}</small></div></div>
       {% if component.hero_image %}
-        <img src="{{ component.hero_image|cdn }}" alt="Zodqi" loading="lazy" class="zodqi-hero__logo-mark">
+        <img src="{{ component.hero_image }}" alt="{{ store.name }}" loading="lazy" class="zodqi-hero__logo-mark">
       {% else %}
-        <img src="{{ 'images/zodqi-logo.png'|asset }}" alt="Zodqi" loading="lazy" class="zodqi-hero__logo-mark">
+        <img src="{{ 'images/commax-logo.png'|asset }}" alt="COMMAX" loading="lazy" class="zodqi-hero__logo-mark zodqi-hero__logo-mark--commax">
       {% endif %}
     </div>
   </div>

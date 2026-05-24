@@ -242,20 +242,20 @@
     ],
     "components": [
         {
-            "key": "zodqi-pulse-hero-001",
+            "key": "zodqi-v3-hero-001",
             "title": {
-                "en": "Zodqi Pulse Electronics Hero",
-                "ar": "واجهة زودقي بلس للإلكترونيات"
+                "en": "Zodqi V3 Hero - COMMAX & Electronics",
+                "ar": "واجهة زودقي V3 - كومماكس والإلكترونيات"
             },
             "icon": "sicon-flash",
             "path": "home.zodqi-hero",
-            "image": "images/zodqi-logo.png",
+            "image": "images/commax-logo.png",
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
-                    "id": "zodqi-hero-desc",
-                    "value": "<div style=\"padding:12px;border-radius:10px;background:#111827;color:#fff\">Hero section for electronics, intercom, power, lighting, audio, and cable products.</div>"
+                    "id": "zodqi-v3-hero-desc",
+                    "value": "<div style=\"padding:12px;border-radius:10px;background:#07080b;color:#fff\">Editable Arabic/English hero. Use it as the first homepage section, then reorder it from the homepage editor.</div>"
                 },
                 {
                     "id": "eyebrow",
@@ -263,7 +263,7 @@
                     "format": "text",
                     "multilanguage": true,
                     "label": "Eyebrow",
-                    "value": "Intercom • Power • Lighting • Audio"
+                    "value": "COMMAX • Intercom • Electronics"
                 },
                 {
                     "id": "headline",
@@ -271,7 +271,7 @@
                     "format": "text",
                     "multilanguage": true,
                     "label": "Headline",
-                    "value": "Professional electronics for every project"
+                    "value": "Intercom-first electronics for homes, offices, shops, and projects"
                 },
                 {
                     "id": "subtitle",
@@ -279,7 +279,7 @@
                     "format": "textarea",
                     "multilanguage": true,
                     "label": "Subtitle",
-                    "value": "Shop intercom systems, cables, batteries, emergency lights, speakers, fans, sensors, and power solutions from one specialized store."
+                    "value": "Shop COMMAX intercom systems, doorbells, telephones, batteries, chargers, lighting, audio, cables, fans, sensors, and maintenance tools from one specialized store."
                 },
                 {
                     "id": "primary_label",
@@ -312,20 +312,250 @@
                     "value": "/"
                 },
                 {
+                    "id": "stat_1_number",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Stat 1 number",
+                    "value": "Main"
+                },
+                {
+                    "id": "stat_1_label",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Stat 1 label",
+                    "value": "intercom category"
+                },
+                {
+                    "id": "stat_2_number",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Stat 2 number",
+                    "value": "10+"
+                },
+                {
+                    "id": "stat_2_label",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Stat 2 label",
+                    "value": "electronics departments"
+                },
+                {
+                    "id": "stat_3_number",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Stat 3 number",
+                    "value": "Project"
+                },
+                {
+                    "id": "stat_3_label",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Stat 3 label",
+                    "value": "supply ready"
+                },
+                {
                     "id": "hero_image",
                     "type": "string",
                     "format": "image",
-                    "label": "Optional hero image",
+                    "label": "Optional hero logo/image",
                     "required": false,
-                    "value": "images/zodqi-logo.png"
+                    "value": ""
                 }
             ]
         },
         {
-            "key": "zodqi-category-matrix-001",
+            "key": "zodqi-v3-trust-001",
+            "title": {
+                "en": "Zodqi Trust Bar",
+                "ar": "شريط مزايا زودقي"
+            },
+            "icon": "sicon-shield",
+            "path": "home.zodqi-trust",
+            "image": "images/zodqi-logo.png",
+            "fields": [
+                {
+                    "type": "static",
+                    "format": "description",
+                    "id": "zodqi-v3-trust-desc",
+                    "value": "<div style=\"padding:12px;border-radius:10px;background:#111827;color:#fff\">Editable service/trust cards. Change text, duplicate cards, or reorder this whole section.</div>"
+                },
+                {
+                    "id": "items",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": true,
+                    "minLength": 2,
+                    "maxLength": 6,
+                    "label": "Trust cards",
+                    "item_label": "Card",
+                    "value": [
+                        {
+                            "items.icon": "install",
+                            "items.title": "Installation-ready supply",
+                            "items.description": "Items organized for intercom, wiring, power, and lighting jobs."
+                        },
+                        {
+                            "items.icon": "warranty",
+                            "items.title": "Electronics-focused selection",
+                            "items.description": "A specialized mix instead of a generic fashion-style catalog."
+                        },
+                        {
+                            "items.icon": "delivery",
+                            "items.title": "Fast essential access",
+                            "items.description": "Quickly find the parts projects usually need together."
+                        },
+                        {
+                            "items.icon": "bulk",
+                            "items.title": "Bulk and project orders",
+                            "items.description": "Suitable for villas, buildings, shops, offices, and maintenance teams."
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "items.icon",
+                            "type": "string",
+                            "format": "text",
+                            "label": "Icon keyword",
+                            "value": "install"
+                        },
+                        {
+                            "id": "items.title",
+                            "type": "string",
+                            "format": "text",
+                            "multilanguage": true,
+                            "label": "Title",
+                            "value": "Installation-ready supply"
+                        },
+                        {
+                            "id": "items.description",
+                            "type": "string",
+                            "format": "textarea",
+                            "multilanguage": true,
+                            "label": "Description",
+                            "value": "Short description."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "zodqi-v3-commax-001",
+            "title": {
+                "en": "COMMAX Intercom Spotlight",
+                "ar": "قسم كومماكس للإنتركوم"
+            },
+            "icon": "sicon-camera",
+            "path": "home.zodqi-commax",
+            "image": "images/commax-logo.png",
+            "fields": [
+                {
+                    "type": "static",
+                    "format": "description",
+                    "id": "zodqi-v3-commax-desc",
+                    "value": "<div style=\"padding:12px;border-radius:10px;background:#0b1220;color:#fff\">Editable COMMAX/intercom feature section. Best placed after the trust bar.</div>"
+                },
+                {
+                    "id": "eyebrow",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Eyebrow",
+                    "value": "COMMAX Spotlight"
+                },
+                {
+                    "id": "title",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Title",
+                    "value": "Make COMMAX intercom solutions the hero of the store"
+                },
+                {
+                    "id": "description",
+                    "type": "string",
+                    "format": "textarea",
+                    "multilanguage": true,
+                    "label": "Description",
+                    "value": "Highlight COMMAX and intercom products as the central department while connecting customers to cables, doorbells, telephones, power supplies, batteries, and emergency lighting."
+                },
+                {
+                    "id": "button_label",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Button label",
+                    "value": "Browse intercom solutions"
+                },
+                {
+                    "id": "button_url",
+                    "type": "string",
+                    "format": "url",
+                    "label": "Button URL",
+                    "value": "/"
+                },
+                {
+                    "id": "device_label",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Device label",
+                    "value": "COMMAX"
+                },
+                {
+                    "id": "logo",
+                    "type": "string",
+                    "format": "image",
+                    "label": "COMMAX logo",
+                    "required": false,
+                    "value": ""
+                },
+                {
+                    "id": "features",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": true,
+                    "minLength": 2,
+                    "maxLength": 8,
+                    "label": "Feature chips",
+                    "item_label": "Feature",
+                    "value": [
+                        {
+                            "features.text": "Villa and residential systems"
+                        },
+                        {
+                            "features.text": "Office and shop communication"
+                        },
+                        {
+                            "features.text": "Door access and bell accessories"
+                        },
+                        {
+                            "features.text": "Power, cable, and backup support"
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "features.text",
+                            "type": "string",
+                            "format": "text",
+                            "multilanguage": true,
+                            "label": "Feature text",
+                            "value": "Feature text"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "zodqi-v3-categories-001",
             "title": {
                 "en": "Zodqi Electronics Category Matrix",
-                "ar": "شبكة فئات إلكترونيات زودقي"
+                "ar": "شبكة أقسام إلكترونيات زودقي"
             },
             "icon": "sicon-grid",
             "path": "home.zodqi-categories",
@@ -334,8 +564,16 @@
                 {
                     "type": "static",
                     "format": "description",
-                    "id": "zodqi-cat-desc",
-                    "value": "<div style=\"padding:12px;border-radius:10px;background:#07080b;color:#fff\">A branded electronics category grid for Zodqi product lines.</div>"
+                    "id": "zodqi-v3-cat-desc",
+                    "value": "<div style=\"padding:12px;border-radius:10px;background:#07080b;color:#fff\">Editable category matrix. Change category text/links and reorder the section from the homepage editor.</div>"
+                },
+                {
+                    "id": "eyebrow",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Eyebrow",
+                    "value": "Product Matrix"
                 },
                 {
                     "id": "title",
@@ -343,7 +581,7 @@
                     "format": "text",
                     "multilanguage": true,
                     "label": "Section title",
-                    "value": "Shop by electronics category"
+                    "value": "Every department shaped around real electronics shopping needs"
                 },
                 {
                     "id": "subtitle",
@@ -351,7 +589,7 @@
                     "format": "textarea",
                     "multilanguage": true,
                     "label": "Section subtitle",
-                    "value": "Find the right solution for communication, power, lighting, sound, cooling, cables, safety, and maintenance."
+                    "value": "Customers can quickly move from intercom to power, lighting, sound, cabling, ventilation, safety, and household electronics."
                 },
                 {
                     "id": "items",
@@ -365,62 +603,30 @@
                     "value": [
                         {
                             "items.code": "01",
+                            "items.icon": "intercom",
                             "items.title": "Intercom Systems",
-                            "items.description": "Main shop category for buildings, villas, offices, and service counters.",
+                            "items.description": "Main category for villas, offices, apartments, and building communication.",
                             "items.url": "/"
                         },
                         {
                             "items.code": "02",
+                            "items.icon": "phone",
                             "items.title": "Telephones & Doorbells",
-                            "items.description": "Phones, doorbells, chimes, and communication accessories.",
+                            "items.description": "Telephones, bells, chimes, and door communication accessories.",
                             "items.url": "/"
                         },
                         {
                             "items.code": "03",
+                            "items.icon": "battery",
                             "items.title": "Batteries & Chargers",
-                            "items.description": "Batteries, battery chargers, rechargeable lights, and flashlights.",
+                            "items.description": "Batteries, chargers, flashlights, and rechargeable lighting.",
                             "items.url": "/"
                         },
                         {
                             "items.code": "04",
+                            "items.icon": "fan",
                             "items.title": "Fans & Exhaust Fans",
-                            "items.description": "Cooling fans, exhaust fans, air curtains, and airflow essentials.",
-                            "items.url": "/"
-                        },
-                        {
-                            "items.code": "05",
-                            "items.title": "Power Supplies & Extensions",
-                            "items.description": "Power supplies, extension accessories, inverters, and protection items.",
-                            "items.url": "/"
-                        },
-                        {
-                            "items.code": "06",
-                            "items.title": "Emergency Lighting",
-                            "items.description": "Emergency lights, emergency signs, and reliable safety illumination.",
-                            "items.url": "/"
-                        },
-                        {
-                            "items.code": "07",
-                            "items.title": "Audio & Speakers",
-                            "items.description": "Speakers, mixers, amplifiers, wall speakers, and ceiling speakers.",
-                            "items.url": "/"
-                        },
-                        {
-                            "items.code": "08",
-                            "items.title": "Cables & Networking",
-                            "items.description": "HDMI cables, Ethernet cables, connectors, and installation essentials.",
-                            "items.url": "/"
-                        },
-                        {
-                            "items.code": "09",
-                            "items.title": "Lighting & Sensors",
-                            "items.description": "Light bulbs, street lights, sensors, and smart lighting accessories.",
-                            "items.url": "/"
-                        },
-                        {
-                            "items.code": "10",
-                            "items.title": "Appliances & Tools",
-                            "items.description": "Household appliances, insect traps, laser show equipment, and accessories.",
+                            "items.description": "Fans, exhaust fans, air curtains, and airflow essentials.",
                             "items.url": "/"
                         }
                     ],
@@ -431,6 +637,13 @@
                             "format": "text",
                             "label": "Code",
                             "value": "01"
+                        },
+                        {
+                            "id": "items.icon",
+                            "type": "string",
+                            "format": "text",
+                            "label": "Icon keyword",
+                            "value": "intercom"
                         },
                         {
                             "id": "items.title",
@@ -447,6 +660,126 @@
                             "multilanguage": true,
                             "label": "Description",
                             "value": "Main category."
+                        },
+                        {
+                            "id": "items.url",
+                            "type": "string",
+                            "format": "url",
+                            "label": "Link",
+                            "value": "/"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "zodqi-v3-solutions-001",
+            "title": {
+                "en": "Zodqi Solution Cards",
+                "ar": "بطاقات حلول زودقي"
+            },
+            "icon": "sicon-layers",
+            "path": "home.zodqi-solutions",
+            "image": "images/zodqi-logo.png",
+            "fields": [
+                {
+                    "type": "static",
+                    "format": "description",
+                    "id": "zodqi-v3-solutions-desc",
+                    "value": "<div style=\"padding:12px;border-radius:10px;background:#111827;color:#fff\">Editable solution cards for project-style shopping.</div>"
+                },
+                {
+                    "id": "eyebrow",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Eyebrow",
+                    "value": "Featured Solutions"
+                },
+                {
+                    "id": "title",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Title",
+                    "value": "Project-style shopping for electronics buyers"
+                },
+                {
+                    "id": "subtitle",
+                    "type": "string",
+                    "format": "textarea",
+                    "multilanguage": true,
+                    "label": "Subtitle",
+                    "value": "Present products as practical solution groups, helping customers understand what goes together in an installation or maintenance order."
+                },
+                {
+                    "id": "button_label",
+                    "type": "string",
+                    "format": "text",
+                    "multilanguage": true,
+                    "label": "Button label",
+                    "value": "View products"
+                },
+                {
+                    "id": "button_url",
+                    "type": "string",
+                    "format": "url",
+                    "label": "Button URL",
+                    "value": "/"
+                },
+                {
+                    "id": "items",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": true,
+                    "minLength": 2,
+                    "maxLength": 6,
+                    "label": "Solution cards",
+                    "item_label": "Solution",
+                    "value": [
+                        {
+                            "items.label": "Intercom Core",
+                            "items.title": "Villa communication setup",
+                            "items.description": "Intercom unit, telephone or doorbell accessories, low-current cables, and compatible power supply.",
+                            "items.url": "/"
+                        },
+                        {
+                            "items.label": "Power Backup",
+                            "items.title": "Battery and inverter essentials",
+                            "items.description": "Chargers, batteries, extensions, emergency lights, and rechargeable lighting for continuity.",
+                            "items.url": "/"
+                        },
+                        {
+                            "items.label": "Audio Project",
+                            "items.title": "Speakers, mixer, and amplifier path",
+                            "items.description": "Wall speakers, ceiling speakers, amplifiers, mixers, and cables for shops and facilities.",
+                            "items.url": "/"
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "items.label",
+                            "type": "string",
+                            "format": "text",
+                            "multilanguage": true,
+                            "label": "Label",
+                            "value": "Label"
+                        },
+                        {
+                            "id": "items.title",
+                            "type": "string",
+                            "format": "text",
+                            "multilanguage": true,
+                            "label": "Title",
+                            "value": "Title"
+                        },
+                        {
+                            "id": "items.description",
+                            "type": "string",
+                            "format": "textarea",
+                            "multilanguage": true,
+                            "label": "Description",
+                            "value": "Description"
                         },
                         {
                             "id": "items.url",

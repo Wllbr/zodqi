@@ -6,69 +6,77 @@
 | cart.total       | string  | Formatted total ex: "١٠٠ ر.س"   |
 #}
 {% set important_links = theme.settings.get('important_links') %}
-<header class="store-header">
-  {# Top Nav #}
-  <div class="top-navbar">
-    <div class="container flex justify-between">
-      <div class="flex-1 flex items-center gap-2">
-          {# Footer Menu #}
-          {% if important_links %}
-            <salla-menu source="footer" topnav></salla-menu>
-          {% endif %}
-
-          {# Language & Currency Component #}
-          <div class="header-buttons">
-              {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-                  <salla-localization-modal show-trigger></salla-localization-modal>
-              {% endif %}
-          </div>
-
-          {# Scopes | Branches #}
-          {% if store.scope %}
-              <button class="btn--rounded-gray"
-                      onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})">
-                  <i class="sicon-location rtl:ml-1 ltr:mr-1"></i> {{ store.scope.name }}
-              </button>
-          {% endif %}
-
-          {# Search bar #}
-          <div class="header-search flex-1">
-            <salla-search inline oval height="36"></salla-search>
-          </div>
+{% set zodqi_is_ar = theme.is_rtl %}
+<header class="store-header zodqi-header">
+  <div class="zodqi-topbar">
+    <div class="container zodqi-topbar__inner">
+      <div class="zodqi-topbar__message">
+        <span class="zodqi-live-dot" aria-hidden="true"></span>
+        <strong>{{ zodqi_is_ar ? 'زودقي بلس للإلكترونيات' : 'Zodqi Pulse Electronics' }}</strong>
+        <span>{{ zodqi_is_ar ? 'حلول إنتركوم وكهربائيات منخفضة التيار للمنازل والمشاريع' : 'Intercom and low-current electronics for homes and projects' }}</span>
       </div>
 
-      <salla-contacts is-header></salla-contacts>
+      <div class="zodqi-topbar__tools">
+        <a href="tel:8001111210" class="zodqi-topbar__link">
+          <i class="sicon-phone"></i>
+          <span>{{ zodqi_is_ar ? 'اتصل بنا: 8001111210' : 'Call: 8001111210' }}</span>
+        </a>
+        <a href="mailto:support@salla.dev" class="zodqi-topbar__link">
+          <i class="sicon-mail"></i>
+          <span>support@salla.dev</span>
+        </a>
+        {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+          <salla-localization-modal show-trigger></salla-localization-modal>
+        {% endif %}
+      </div>
     </div>
   </div>
 
-  {# Main Nav #}
-  <div id="mainnav" class="main-nav-container shadow-default bg-white flex items-center">
-      <div class="inner bg-inherit w-full">
-          <div class="container">
-              <div class="flex items-stretch justify-between relative">
-                  <div class="flex items-center">
-                      <a class="lg:hidden mburger mburger--collapse leading-none rtl:ml-4 ltr:mr-4" href="#mobile-menu" aria-label="Open-menu">
-                        <i class="sicon-menu text-primary text-2xl"></i>
-                      </a>
-                      <a class="navbar-brand zodqi-navbar-brand" href="{{ store.url }}">
-                          <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo|cdn(175) }}" alt="{{ store.name }} logo">
-                          <span class="zodqi-brand-pulse" aria-hidden="true"></span>
-                          {% if is_page('index') %}
-                            <h1 class="sr-only">{{ store.name }}</h1>
-                          {% else %}
-                            <h2 class="sr-only">{{ store.name }}</h2>
-                          {% endif %}
-                      </a>
-                      <custom-main-menu></custom-main-menu>
-                  </div>
-                  <div class="flex items-center justify-end my-2.5">
-                      <salla-user-menu avatar-only show-header show-trigger></salla-user-menu>
-                      <salla-cart-summary class="ml-4 rtl:ml-[unset] rtl:mr-4">
-                        <i slot="icon" class="header-btn__icon icon sicon-shopping-bag"></i>
-                      </salla-cart-summary>
-                  </div>
-              </div>
-          </div>
+  <div class="zodqi-middlebar">
+    <div class="container zodqi-middlebar__inner">
+      <a class="navbar-brand zodqi-navbar-brand" href="{{ store.url }}" aria-label="{{ store.name }}">
+        <span class="zodqi-brand-frame">
+          <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo|cdn(175) }}" alt="{{ store.name }} logo">
+        </span>
+        <span class="zodqi-brand-copy">
+          <strong>{{ store.name }}</strong>
+          <small>{{ zodqi_is_ar ? 'إلكترونيات • إنتركوم • طاقة' : 'Electronics • Intercom • Power' }}</small>
+        </span>
+        {% if is_page('index') %}
+          <h1 class="sr-only">{{ store.name }}</h1>
+        {% else %}
+          <h2 class="sr-only">{{ store.name }}</h2>
+        {% endif %}
+      </a>
+
+      <div class="zodqi-header-search">
+        <salla-search inline oval height="48"></salla-search>
       </div>
+
+      <div class="zodqi-header-actions">
+        {% if store.scope %}
+          <button class="zodqi-header-pill" onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})">
+            <i class="sicon-location"></i>
+            <span>{{ store.scope.name }}</span>
+          </button>
+        {% endif %}
+        <salla-user-menu avatar-only show-header show-trigger></salla-user-menu>
+        <salla-cart-summary class="zodqi-cart-summary">
+          <i slot="icon" class="header-btn__icon icon sicon-shopping-bag"></i>
+        </salla-cart-summary>
+      </div>
+    </div>
+  </div>
+
+  <div id="mainnav" class="main-nav-container zodqi-nav">
+    <div class="container zodqi-nav__inner">
+      <a class="lg:hidden mburger mburger--collapse leading-none" href="#mobile-menu" aria-label="Open-menu">
+        <i class="sicon-menu text-primary text-2xl"></i>
+      </a>
+      <custom-main-menu></custom-main-menu>
+      {% if important_links %}
+        <div class="zodqi-nav__quick"><salla-menu source="footer" topnav></salla-menu></div>
+      {% endif %}
+    </div>
   </div>
 </header>

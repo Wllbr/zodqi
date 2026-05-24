@@ -1,0 +1,29 @@
+{% set zodqi_is_ar = theme.is_rtl %}
+{% set fallback_bundles = [
+  {'label': zodqi_is_ar ? 'إنتركوم أساسي' : 'Intercom Core','title': zodqi_is_ar ? 'تجهيز تواصل للفلل والمكاتب' : 'Villa and office communication setup','description': zodqi_is_ar ? 'جهاز إنتركوم، ملحقات جرس أو هاتف، كابلات منخفضة التيار، ومزود طاقة متوافق.': 'Intercom unit, telephone or doorbell accessories, low-current cables, and compatible power supply.','url':'/'},
+  {'label': zodqi_is_ar ? 'طاقة احتياطية' : 'Power Backup','title': zodqi_is_ar ? 'بطاريات وشواحن ومحولات' : 'Battery and inverter essentials','description': zodqi_is_ar ? 'شواحن، بطاريات، تمديدات، إضاءة طوارئ، ومصابيح قابلة للشحن للاستمرارية.': 'Chargers, batteries, extensions, emergency lights, and rechargeable lighting for continuity.','url':'/'},
+  {'label': zodqi_is_ar ? 'مشروع صوتيات' : 'Audio Project','title': zodqi_is_ar ? 'سماعات ومكبرات ومكسرات' : 'Speakers, mixer, and amplifier path','description': zodqi_is_ar ? 'سماعات جدارية وسقفية، مضخمات، مكسرات، وكابلات للمحلات والمنشآت.': 'Wall speakers, ceiling speakers, amplifiers, mixers, and cables for shops and facilities.','url':'/'}
+] %}
+{% set bundles = component.items is defined and component.items|length ? component.items : fallback_bundles %}
+<section class="zodqi-showcase s-block" aria-label="Featured electronics project bundles">
+  <div class="container">
+    <div class="zodqi-showcase__header">
+      <div class="zodqi-section-head">
+        <span>{{ component.eyebrow|default(zodqi_is_ar ? 'حلول جاهزة' : 'Featured Solutions') }}</span>
+        <h2>{{ component.title|default(zodqi_is_ar ? 'تسوق الإلكترونيات بطريقة حلول المشاريع.' : 'Project-style shopping for electronics buyers.') }}</h2>
+        <p>{{ component.subtitle|default(zodqi_is_ar ? 'رتّب المنتجات كباقات عملية تساعد العميل على فهم القطع التي تعمل معاً في التركيب أو الصيانة.' : 'Present products as practical solution groups, helping customers understand what goes together in an installation or maintenance order.') }}</p>
+      </div>
+      <a href="{{ component.button_url|default('/') }}" class="zodqi-btn zodqi-btn--primary zodqi-showcase__button">{{ component.button_label|default(zodqi_is_ar ? 'عرض المنتجات' : 'View products') }}</a>
+    </div>
+    <div class="zodqi-bundle-grid">
+      {% for bundle in bundles %}
+        <article class="zodqi-bundle-card">
+          <span>{{ bundle.label }}</span>
+          <h3>{{ bundle.title }}</h3>
+          <p>{{ bundle.description }}</p>
+          <a href="{{ bundle.url|default('/') }}">{{ zodqi_is_ar ? 'فتح الحل' : 'Open solution' }} <i class="sicon-arrow-left"></i></a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

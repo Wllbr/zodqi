@@ -1,0 +1,16 @@
+{% set zodqi_is_ar = theme.is_rtl %}
+{% set fallback_items = [
+  {'icon':'install','title': zodqi_is_ar ? 'جاهز للتركيب' : 'Installation-ready supply','description': zodqi_is_ar ? 'منتجات مرتبة حسب احتياج الإنتركوم، التمديد، الطاقة، والإضاءة.' : 'Items organized for intercom, wiring, power, and lighting jobs.'},
+  {'icon':'warranty','title': zodqi_is_ar ? 'اختيار إلكتروني متخصص' : 'Electronics-focused selection','description': zodqi_is_ar ? 'واجهة مصممة لمتجر إلكترونيات حقيقي وليست قالب أزياء عام.' : 'A specialized mix instead of a generic fashion-style catalog.'},
+  {'icon':'delivery','title': zodqi_is_ar ? 'وصول سريع للضروريات' : 'Fast essential access','description': zodqi_is_ar ? 'ساعد العميل على الوصول للقطع التي تُطلب غالباً معاً.' : 'Quickly find the parts projects usually need together.'},
+  {'icon':'bulk','title': zodqi_is_ar ? 'طلبات مشاريع وكميات' : 'Bulk and project orders','description': zodqi_is_ar ? 'مناسب للفلل، العمائر، المحلات، المكاتب، وفرق الصيانة.' : 'Suitable for villas, buildings, shops, offices, and maintenance teams.'}
+] %}
+{% set items = component.items is defined and component.items|length ? component.items : fallback_items %}
+<section class="zodqi-trust s-block container" aria-label="Store service advantages">
+  {% for item in items %}
+    <article class="zodqi-trust__item">
+      <span class="zodqi-trust__icon zodqi-trust__icon--{{ item.icon|default('install') }}" aria-hidden="true"><i></i></span>
+      <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+    </article>
+  {% endfor %}
+</section>
